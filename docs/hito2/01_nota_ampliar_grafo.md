@@ -1,49 +1,49 @@
 # Nota para el Hito 2 – ¿Ampliar el grafo más allá del buffer de 300 m?
 
-**Estado:** abierta. Decisión del Hito 1: **mantener el grafo con buffer de 300 m**. Evaluar la ampliación en el Hito 2.
+**Estado:** cerrada (2026-11-27). **Decisión: mantener el grafo con buffer de 300 m.** El sesgo por efecto de borde es como máximo de **4.1 puntos porcentuales**, por debajo del criterio de 5 pp. Análisis en `notebooks/04_isocronas_y_cobertura.ipynb`, sección 10; tabla `data/processed/hito2_efecto_borde.csv`.
 
 ## Contexto
 
 - El grafo peatonal se descargó con los distritos (Miraflores + San Juan de Miraflores) más un buffer de **300 m**.
 - Los POI se descargaron con un buffer de **1 200 m** (distancia que se camina en 15 min a 4.8 km/h), para poder evaluar este punto.
-- Al descargar, más de la mitad del equipamiento quedó en la zona ampliada (300–1 200 m), **fuera del grafo**:
+- Más de la mitad del equipamiento quedó en la zona ampliada (300–1 200 m), **fuera del grafo**:
 
-| Capa | Total | Dentro de los distritos + buffer 300 m | Zona ampliada (300–1 200 m) |
+| Capa | Total (brutos) | Dentro de los distritos + buffer 300 m | Zona ampliada (300–1 200 m), únicos tras deduplicar |
 |---|---:|---:|---:|
-| Salud | 126 | 74 | 52 |
-| Educación | 748 | 417 | 331 |
-| Mercados | 205 | 102 | 103 |
-
-(Conteos brutos, antes de deduplicar puntos/polígonos del mismo establecimiento.)
+| Salud | 126 | 74 | 52 (6 hospitales) |
+| Educación | 748 | 417 | 322 |
+| Mercados | 205 | 102 | 101 |
 
 ## Por qué importa
 
-La accesibilidad de un residente cercano al límite depende también del equipamiento que está al otro lado. Con el grafo de 300 m:
+La accesibilidad de un residente cercano al límite depende también del equipamiento que está al otro lado. Con el grafo de 300 m ese equipamiento no cuenta en las isócronas y la cobertura de los nodos próximos al límite se **subestima**.
 
-- Ese equipamiento no se puede integrar al grafo (sin nodo cercano) y **no cuenta** en las isócronas.
-- La cobertura de los nodos próximos al límite se **subestima** (efecto de borde).
-- Las isócronas de 10 y 15 min (800 y 1 200 m) son las más afectadas: pueden cruzar el límite del grafo.
+## Cómo se decidió
 
-## Opción a evaluar: ampliar el grafo a 1 200 m
+**La prueba propuesta originalmente no servía.** La idea era comparar la cobertura de los nodos a más de 1 200 m del borde del grafo con la del total. Pero el 99.8 % de los nodos de Miraflores (y el 80 % de los de SJM) están a menos de 1 200 m del borde: casi no hay nodos «interiores», y los pocos que hay son una zona céntrica distinta, por lo que la diferencia mezclaría el efecto de borde con la geografía.
 
-| | Efecto |
-|---|---|
-| A favor | Captura el equipamiento que realmente sirve a los residentes del borde; reduce el efecto de borde de las isócronas de 15 min. |
-| En contra | Nueva descarga en Colab y repetir limpieza y POI; el área pasa de ≈ 45 a ≈ 90 km² y los nodos podrían duplicarse (de ≈ 17 000 a ≈ 35 000), todavía bajo el tope recomendado de 60 000 pero con cálculos de centralidad más pesados. Entran zonas de otros distritos (Surco, Surquillo, etc.) que no son parte del estudio. |
+**Prueba directa** (sección 10 de `04`), usando los POI de la zona ampliada que ya estaban descargados:
 
-## Cómo decidir (propuesta)
+1. Deduplicación de los POI externos con la misma regla de `02b` (`src/poi.py`).
+2. Para cada nodo del borde del grafo (865 nodos a ≤ 60 m del límite distritos + 300 m) se estima el tiempo hasta el POI externo más cercano como distancia en línea recta × rodeo / 80 m/min.
+3. Dijkstra desde una fuente virtual conectada a los POI internos (costo 0) y a los nodos del borde (costo estimado).
+4. Sesgo = cobertura de población con POI externos − cobertura base.
 
-1. Con el grafo actual, calcular la cobertura por isócronas y **medir cuántos nodos de los distritos tienen una isócrona truncada por el borde** (nodos a menos de 1 200 m del límite del grafo).
-2. Hacer un análisis de sensibilidad: repetir el cálculo para los nodos a más de 1 200 m del borde (no afectados) y comparar con el total.
-3. Si la diferencia en el % de cobertura es relevante (criterio sugerido: > 5 puntos porcentuales), ampliar el grafo; si no, mantener el de 300 m y documentar el efecto como limitación.
+Se usan dos rodeos: 1.0 (línea recta, cota superior del sesgo) y 1.3 (circuity de trayectos cortos del Hito 1).
 
-## Si se amplía: tareas
+## Resultado
 
-- [ ] Cambiar `BUFFER_M` a 1 200 en `src/config.py` y volver a ejecutar `01_descarga_y_limpieza` en Colab (con `retain_all=True`).
-- [ ] Mantener la etiqueta `Fuera (buffer)`: las métricas por distrito siguen usando solo los nodos de cada distrito.
-- [ ] Repetir la integración de POI (`02b_poi_integracion`) y las métricas.
-- [ ] Actualizar los conteos de este documento y el informe (sección 3.1 Datos y limitaciones).
+| Capa | Umbral | Distrito | Base | Con POI externos (rodeo 1.0) | Sesgo (1.0) | Sesgo (1.3) |
+|---|---|---|---:|---:|---:|---:|
+| Hospitales | 15 min | SJM | 24.9 % | 29.0 % | **+4.1 pp** | +2.8 pp |
+| Salud | 15 min | SJM | 85.7 % | 89.1 % | +3.3 pp | +2.5 pp |
+| Salud | 10 min | SJM | 62.4 % | 64.3 % | +1.9 pp | +0.8 pp |
+| Hospitales | 15 min | Miraflores | 45.7 % | 47.5 % | +1.9 pp | +0.7 pp |
+| Mercados | 10 min | ambos | 88.9 / 90.8 % | | ≤ 0.5 pp | ≤ 0.5 pp |
+| Educación | todos | ambos | | | ≤ 0.2 pp | ≤ 0.1 pp |
+
+Ningún caso supera 5 pp, así que el grafo se mantiene. El sesgo se concentra en **salud en SJM**, de modo que la brecha de salud entre distritos podría estar **sobreestimada en unos 2–4 pp** a 15 min. Aun así, la brecha (99 % frente a 86 %) se mantiene muy por encima de ese margen.
 
 ## Para el informe (sección 5, Discusión)
 
-Declarar el efecto de borde como limitación (el enunciado lo pide expresamente) y describir el análisis de sensibilidad realizado.
+Declarar el efecto de borde como limitación, describir esta prueba y su resultado (sesgo ≤ 4.1 pp, concentrado en salud en SJM) y explicar que se usó una aproximación euclidiana × rodeo para el tramo fuera del grafo.

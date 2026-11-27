@@ -1,0 +1,13 @@
+distrito,capa,metrica,nodos_con_poi,pctl_mediano_poi,pctl_mediano_resto,p_valor
+Miraflores,salud,cercania,30,39.4094,49.8688,0.8568
+Miraflores,salud,intermediacion,30,40.3871,50.0394,0.7946
+Miraflores,educacion,cercania,59,43.4252,49.8688,0.7364
+Miraflores,educacion,intermediacion,59,63.0446,49.8425,0.0581
+Miraflores,mercados,cercania,29,70.4331,49.8688,0.0046
+Miraflores,mercados,intermediacion,29,72.2572,49.8688,0.0047
+San Juan de Miraflores,salud,cercania,23,68.6532,50.0494,0.0019
+San Juan de Miraflores,salud,intermediacion,23,82.3135,49.9341,0.0005
+San Juan de Miraflores,educacion,cercania,248,65.7476,49.5496,0.0000
+San Juan de Miraflores,educacion,intermediacion,248,61.7049,49.6924,0.0000
+San Juan de Miraflores,mercados,cercania,52,42.7771,50.0494,0.7596
+San Juan de Miraflores,mercados,intermediacion,52,52.5733,49.9945,0.7568

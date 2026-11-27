@@ -1,0 +1,325 @@
+<meta charset="utf-8">
+<title>Caminar a los servicios</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a planning atlas sheet to present in class and in the video
+   IDEA the municipal "lámina" of an urban plan: one big map, a time ruler as legend, the numbers in the margin
+   PICTURE the walking network of both districts coloured by minutes to the nearest service, live with a minute slider
+   COLOUR white / night slate; ink; time ramp deep teal, sea green, sand, brick; districts blue and amber
+   TYPE Public Sans 800 titles + Public Sans text
+   LAYOUT laptop: map 2/3 left with controls on top and ruler below, figures panel right; phone: title, map, controls, panel */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#11161b);--ink:light-dark(#14202b,#e8edf2);--mute:light-dark(#5b6873,#9aa7b2);--line:light-dark(#dfe4e8,#2a333c);--panel:light-dark(#f4f6f7,#171e25);--mapbg:light-dark(#f7f8f8,#0c1014);--mir:light-dark(#2b59c3,#7aa2ff);--sjm:light-dark(#d9822b,#f0a656);--sel:light-dark(#14202b,#e8edf2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Public Sans",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,36px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px));max-width:1480px;margin:0 auto}
+header.band{padding-bottom:12px}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 8px}
+.lede{font-size:18px;max-width:62ch;margin:0;color:var(--ink)}
+.lede b{font-weight:700}
+.main{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding-top:8px}
+@media(min-width:1000px){.main{grid-template-columns:minmax(0,1.9fr) minmax(320px,1fr)}}
+.controls{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:10px}
+.seg{display:inline-flex;flex-wrap:wrap;max-width:100%;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:14px;font-weight:500;border:0;background:transparent;color:var(--ink);padding:9px 12px;min-height:40px;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--panel)}
+.seg button[aria-pressed=true]{background:var(--sel);color:var(--bg)}
+.seg button:focus-visible,.chk input:focus-visible,input[type=range]:focus-visible{outline:2px solid var(--mir);outline-offset:2px}
+.chk{display:inline-flex;gap:6px;align-items:center;font-size:14px;cursor:pointer;white-space:nowrap}
+.chk input{width:18px;height:18px;accent-color:var(--ink)}
+.slider{display:flex;align-items:center;gap:12px;font-size:14px;flex:1 1 260px}
+.slider output{font-weight:800;font-size:20px;white-space:nowrap;min-width:4.2em;font-variant-numeric:tabular-nums}
+input[type=range]{flex:1;accent-color:var(--ink);height:28px}
+#map{position:relative;height:min(74vh,760px);min-height:420px;background:var(--mapbg);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+@media(max-width:600px){#map{height:62vh;min-height:360px}}
+#loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px;z-index:500;pointer-events:none}
+.ruler{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin-top:10px;font-size:14px;color:var(--mute)}
+.ruler span{display:inline-flex;gap:6px;align-items:center;white-space:nowrap;color:var(--ink)}
+.ruler i{display:inline-block;width:26px;height:6px;border-radius:3px}
+.ruler .z{width:18px;height:12px;border:2px dashed var(--ink);border-radius:2px;background:none}
+aside{display:flex;flex-direction:column;gap:18px}
+aside h2{font-size:22px;line-height:1.15;letter-spacing:-.01em;margin:0}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.big div{border-top:4px solid;padding-top:6px}
+.big strong{display:block;font-size:clamp(30px,3.4vw,42px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.big small{font-size:14px;color:var(--mute)}
+.fig{position:relative;height:210px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font:13px "Public Sans",system-ui,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.rows{display:grid;grid-template-columns:auto minmax(0,1fr) 3.2em;gap:4px 10px;align-items:center;font-size:14px}
+.rows .bar{height:12px;border-radius:2px}
+.rows .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rows .h{grid-column:1/-1;font-weight:700;margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:right;padding:6px 4px;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-weight:700}
+#info{background:var(--panel);border-radius:10px;padding:12px 14px;font-size:14px;min-height:118px}
+#info h3{font-size:15px;margin:0 0 6px}
+#info .t{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 14px}
+.stack{display:flex;height:22px;border-radius:3px;overflow:hidden}
+.stack div{height:100%}
+.sitios li{margin-bottom:4px}
+.sitios{margin:0;padding-left:20px;font-size:14px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:12px 28px;font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+.notes p{margin:0}
+.notes b{color:var(--ink)}
+/* Leaflet: only the rules it needs (its stylesheet cannot be loaded here) */
+.leaflet-pane,.leaflet-marker-icon,.leaflet-pane>svg,.leaflet-pane>canvas,.leaflet-zoom-box,.leaflet-layer{position:absolute;left:0;top:0}
+.leaflet-container{overflow:hidden;touch-action:none;-webkit-tap-highlight-color:transparent;font:inherit;outline:0}
+.leaflet-pane{z-index:400}.leaflet-map-pane{z-index:100}.leaflet-overlay-pane{z-index:400}.leaflet-marker-pane{z-index:600}.leaflet-tooltip-pane{z-index:650}.leaflet-popup-pane{z-index:700}
+.leaflet-zoom-animated{transform-origin:0 0}
+.leaflet-zoom-anim .leaflet-zoom-animated{transition:transform .25s cubic-bezier(0,0,.25,1)}
+.leaflet-zoom-anim .leaflet-zoom-hide{visibility:hidden}
+.leaflet-interactive{cursor:pointer}
+.leaflet-grab{cursor:grab}.leaflet-dragging .leaflet-grab{cursor:grabbing}
+.leaflet-top,.leaflet-bottom{position:absolute;z-index:1000;pointer-events:none}
+.leaflet-top{top:0}.leaflet-bottom{bottom:0}.leaflet-left{left:0}.leaflet-right{right:0}
+.leaflet-control{position:relative;z-index:800;pointer-events:auto;float:left;clear:both;margin:10px}
+.leaflet-bar{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
+.leaflet-bar a{display:block;width:36px;height:36px;line-height:34px;text-align:center;text-decoration:none;color:var(--ink);font-size:20px;font-weight:700;border-bottom:1px solid var(--line)}
+.leaflet-bar a:last-child{border-bottom:0}
+.leaflet-bar a:hover{background:var(--panel)}
+.leaflet-tooltip{position:absolute;padding:5px 8px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;font-size:13px;white-space:nowrap;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.sitio{display:grid!important;place-items:center;width:28px;height:28px;border-radius:50%;background:#1d8a4e;color:#fff;font-weight:800;font-size:14px;border:2px solid #fff;box-shadow:0 0 0 2px #1d8a4e}
+.north{position:absolute;right:14px;top:12px;z-index:900;font-weight:800;font-size:13px;text-align:center;color:var(--ink);pointer-events:none;line-height:1}
+.north::before{content:"";display:block;margin:0 auto 2px;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:16px solid var(--ink)}
+.scale{position:absolute;left:14px;bottom:12px;z-index:900;font-size:12px;color:var(--ink);pointer-events:none}
+.scale div{height:6px;border:2px solid var(--ink);border-top:0;margin-top:2px}
+</style>
+
+<header class="band">
+  <h1>Caminar a los servicios</h1>
+  <p class="lede">En San Juan de Miraflores, <b>1 de cada 7 vecinos vive a más de 15 minutos a pie</b> de un establecimiento de salud; en Miraflores, menos del 1 %. Educación y mercados quedan cerca en ambos distritos.</p>
+</header>
+
+<section class="band main" style="padding-top:0">
+  <div>
+    <div class="controls">
+      <div class="seg" id="capa" role="group" aria-label="Servicio">
+        <button data-v="salud" aria-pressed="true">Salud</button><button data-v="educacion">Educación</button><button data-v="mercados">Mercados</button><button data-v="hospital">Hospitales</button><button data-v="ciudad">Los tres</button>
+      </div>
+      <div class="seg" id="vista" role="group" aria-label="Vista">
+        <button data-v="calles" aria-pressed="true">Calles</button><button data-v="celdas">Celdas 250 m</button>
+      </div>
+      <div class="seg" id="zoom" role="group" aria-label="Encuadre">
+        <button data-v="ambos">Ambos</button><button data-v="Miraflores">Miraflores</button><button data-v="San Juan de Miraflores">SJM</button>
+      </div>
+    </div>
+    <div class="controls">
+      <label class="slider" for="min">Umbral <input id="min" type="range" min="1" max="30" step="1" value="15"><output id="minOut">15 min</output></label>
+      <label class="chk"><input type="checkbox" id="chkZonas" checked>Zonas desatendidas</label>
+      <label class="chk"><input type="checkbox" id="chkPoi" checked>Establecimientos</label>
+      <label class="chk"><input type="checkbox" id="chkSitios" checked>Sitios propuestos</label>
+    </div>
+    <div id="map"><div id="loading">Cargando la red peatonal…</div><div class="north">N</div><div class="scale"><span>1 km</span><div id="scaleBar"></div></div></div>
+    <div class="ruler" id="ruler"></div>
+  </div>
+
+  <aside>
+    <h2 id="titulo"></h2>
+    <div class="big" id="big"></div>
+    <div><div class="fig" id="curva" role="img" aria-label="Curva de acceso: porcentaje de la población según los minutos a pie"></div></div>
+    <div class="rows" id="filas"></div>
+    <div style="overflow-x:auto"><table id="tabla"></table></div>
+    <div id="info"><h3>Pasa el cursor sobre el mapa</h3><p style="margin:0;color:var(--mute)">Verás la población de la celda de 250 m y los minutos a pie a cada servicio.</p></div>
+    <div id="sitiosBox"></div>
+  </aside>
+</section>
+
+<footer class="band notes">
+  <p><b>Cómo se calcula.</b> Tiempo a pie por la red peatonal de OpenStreetMap a 4.8 km/h (80 m/min) hasta el establecimiento más cercano: Dijkstra multiorigen sobre el grafo de 17 265 nodos. Cada calle toma el menor tiempo de sus dos extremos.</p>
+  <p><b>Población.</b> WorldPop 2020 (CC BY 4.0), asignada al nodo más cercano. «Desatendida»: celda con más de la mitad de su población a más de 15 min. Los porcentajes del panel están ponderados por población.</p>
+  <p><b>Límites.</b> Velocidad constante, sin pendiente; inventario de OSM; efecto de borde de hasta <span id="borde"></span> pp. Sitios propuestos: modelo de máxima cobertura, no un estudio de factibilidad.</p>
+  <p><b>Fuentes.</b> © OpenStreetMap contributors (ODbL), descarga 2026-10-03; WorldPop. Proyecto Complex Networks 2026-2, notebooks 04–06.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script>
+{
+const NOMBRE={salud:"Salud",educacion:"Educación",mercados:"Mercados",hospital:"Hospitales",ciudad:"Los tres servicios"};
+const COSA={salud:"un establecimiento de salud",educacion:"un centro educativo",mercados:"un mercado",hospital:"un hospital"};
+const CORTO={"Miraflores":"Miraflores","San Juan de Miraflores":"SJM"};
+const st={capa:"salud",vista:"calles",min:15};
+let D=null,C=null,map=null,capaCalles=null,capaCeldas=null,capaZonas=null,capaPoi=null,capaSitios=null,celdaIdx=new Map(),gx=0,gy=0;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g," ");
+function oscuro(){const t=document.documentElement.dataset.theme;return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches}
+function pal(){const d=oscuro();return{
+  t:d?["#3fa7bf","#8fd3c4","#f2d27a","#ff7a5c"]:["#0f5f73","#5fa8a0","#e2b54a","#c8442c"],
+  n:d?["#ff5c5c","#ff9a6b","#f2d27a","#3fa7bf"]:["#7a1712","#c8442c","#e2b54a","#0f5f73"],
+  sin:d?"#39434d":"#c9cfd4",lim:d?"#e8edf2":"#14202b",mir:d?"#7aa2ff":"#2b59c3",sjm:d?"#f0a656":"#d9822b",
+  poi:d?"#e8edf2":"#14202b"}}
+const ll=(x,y)=>L.latLng(y,x);
+const anillo=r=>{const o=[];for(let i=0;i<r.length;i+=2)o.push(ll(r[i],r[i+1]));return o};
+function claseT(tdec,T){if(tdec>T*10)return 3;return tdec<=50?0:tdec<=100?1:2}
+
+function ruler(){
+  const p=pal(),T=st.min;let h;
+  if(st.capa==="ciudad"){h=[3,2,1,0].map(n=>`<span><i style="background:${p.n[n]}"></i>${n} de 3 a ≤ ${T} min</span>`).join("")}
+  else{const tr=[[0,"0–5 min"],[1,"5–10 min"],[2,"10–15 min"]].filter(([i])=>[0,5,10][i]<T).map(([i,l])=>{const hi=[5,10,15][i];return`<span><i style="background:${p.t[i]}"></i>${hi>T?l.replace(/\d+ min$/,T+" min"):l}</span>`});
+    h=tr.join("")+`<span><i style="background:${p.t[3]}"></i>más de ${T} min</span>`}
+  if($("chkZonas").checked)h+=`<span><i class="z"></i>Zona desatendida (> 15 min)</span>`;
+  $("ruler").innerHTML=h;
+}
+
+function colorCalle(i,p){
+  const T=st.min;
+  if(st.capa==="ciudad"){let n=0;for(const c of["salud","educacion","mercados"])if(C.t[c][i]<=T*10)n++;return p.n[n]}
+  return p.t[claseT(C.t[st.capa][i],T)];
+}
+function dibujarCalles(){
+  if(!C)return;const p=pal(),grupos=new Map();
+  for(let i=0;i<C.geom.length;i++){const col=colorCalle(i,p);if(!grupos.has(col))grupos.set(col,[]);grupos.get(col).push(C.lat[i])}
+  if(capaCalles)map.removeLayer(capaCalles);
+  capaCalles=L.layerGroup([...grupos].map(([col,ls])=>L.polyline(ls,{color:col,weight:1.4,opacity:.95,interactive:false})));
+  if(st.vista==="calles")capaCalles.addTo(map);
+}
+function colorCelda(f,p){
+  const T=st.min,ci=4+D.capas.indexOf(st.capa);
+  if(st.capa==="ciudad"){let n=0;for(const k of[4,5,6])if(f[k]!=null&&f[k]<=T)n++;return p.n[n]}
+  const t=f[ci];return t==null?p.sin:p.t[claseT(t*10,T)];
+}
+function dibujarCeldas(){
+  const p=pal(),s=D.celda_m;
+  if(capaCeldas)map.removeLayer(capaCeldas);
+  capaCeldas=L.layerGroup(D.celdas.map(f=>L.rectangle([ll(f[0],f[1]),ll(f[0]+s,f[1]+s)],{color:oscuro()?"#11161b":"#fff",weight:.6,fillColor:colorCelda(f,p),fillOpacity:.88,interactive:false})));
+  if(st.vista==="celdas")capaCeldas.addTo(map);
+}
+function dibujarZonas(){
+  if(capaZonas)map.removeLayer(capaZonas);
+  const c=st.capa==="ciudad"?"salud":st.capa;
+  capaZonas=L.layerGroup((D.zonas[c]||[]).map(r=>L.polygon(anillo(r),{color:pal().lim,weight:2.2,dashArray:"6 4",fill:false,interactive:false})));
+  if($("chkZonas").checked)capaZonas.addTo(map);
+}
+function dibujarPoi(){
+  if(capaPoi)map.removeLayer(capaPoi);
+  const p=pal(),cols=[p.t[3],p.mir,p.sjm];
+  const sel=D.poi.filter(q=>st.capa==="ciudad"?true:st.capa==="hospital"?q[5]===1:q[2]===D.capas.indexOf(st.capa));
+  capaPoi=L.layerGroup(sel.map(q=>{
+    const col=st.capa==="ciudad"?cols[q[2]]:p.poi;
+    return L.circleMarker(ll(q[0],q[1]),{radius:st.capa==="ciudad"?3:4.5,color:oscuro()?"#11161b":"#fff",weight:1.2,fillColor:col,fillOpacity:1})
+      .bindTooltip(`<b>${esc(q[4]||"Sin nombre en OSM")}</b><br>${esc(q[3])}`,{direction:"top",offset:[0,-4]})}));
+  if($("chkPoi").checked)capaPoi.addTo(map);
+}
+function dibujarSitios(){
+  if(capaSitios)map.removeLayer(capaSitios);
+  capaSitios=L.layerGroup(D.sitios.filter(s=>s.distrito!=="Miraflores").map(s=>L.marker(ll(s.x,s.y),{icon:L.divIcon({className:"sitio",html:String(s.orden),iconSize:[28,28]}),keyboard:false})
+    .bindTooltip(`Sitio propuesto ${s.orden}: +${fmt(s.nueva)} hab. a ≤ 15 min`,{direction:"top",offset:[0,-14]})));
+  if($("chkSitios").checked&&(st.capa==="salud"||st.capa==="ciudad"))capaSitios.addTo(map);
+}
+
+function curva(){
+  const box=$("curva");
+  const draw=()=>{
+    const W=box.clientWidth,H=box.clientHeight,m={l:34,r:96,t:10,b:28},w=W-m.l-m.r,h=H-m.t-m.b,p=pal();
+    const X=t=>m.l+t/30*w,Y=v=>m.t+h-v/100*h;
+    const capas=st.capa==="ciudad"?null:st.capa;
+    let s=`<line x1="${m.l}" x2="${m.l+w}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)"/>`;
+    for(const v of[0,50,100])s+=`<text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${v}%</text>`+(v?`<line x1="${m.l}" x2="${m.l+w}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-dasharray="2 3"/>`:"");
+    for(const t of(W<420?[0,10,20,30]:[0,5,10,15,20,25,30]))s+=`<text x="${X(t)}" y="${H-8}" text-anchor="middle">${t===30?"30 min":t}</text>`;
+    if(capas){
+      const lab=[];
+      D.distritos.forEach((d,k)=>{const c=D.resumen[d].capas[capas].curva,col=k?p.sjm:p.mir;
+        const pts=c.map((v,i)=>`${X(i/2).toFixed(1)},${Y(v).toFixed(1)}`).join(" ");
+        s+=`<polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2.5"/>`;
+        const v=c[Math.min(60,st.min*2)];s+=`<circle cx="${X(st.min)}" cy="${Y(v)}" r="4" fill="${col}"/>`;lab.push([Y(v),col,`${CORTO[d]} ${Math.round(v)}%`])});
+      lab.sort((a,b)=>a[0]-b[0]);if(lab[1][0]-lab[0][0]<16)lab[1][0]=lab[0][0]+16;
+      lab.forEach(([y,col,t])=>{s+=`<text x="${m.l+w+8}" y="${y+4}" style="fill:${col};font-weight:700">${t}</text>`});
+    }else{s+=`<text x="${m.l+w/2}" y="${m.t+h/2}" text-anchor="middle">Curvas disponibles por servicio</text>`}
+    s+=`<line x1="${X(st.min)}" x2="${X(st.min)}" y1="${m.t}" y2="${Y(0)}" stroke="var(--ink)" stroke-width="1.2"/>`;
+    box.innerHTML=`<svg>${s}</svg>`;
+  };
+  if(!box._ro){box._ro=new ResizeObserver(draw);box._ro.observe(box)}
+  box._draw=draw;draw();
+}
+
+function panel(){
+  const c=st.capa,T=st.min,R=D.resumen,p=pal();
+  if(c==="ciudad"){
+    $("titulo").textContent=`Salud, educación y mercado a pie: Miraflores ${Math.round(R["Miraflores"].ciudad_15[3])} %, SJM ${Math.round(R["San Juan de Miraflores"].ciudad_15[3])} %`;
+    $("big").innerHTML=D.distritos.map((d,k)=>`<div style="border-color:${k?p.sjm:p.mir}"><strong>${Math.round(R[d].ciudad_10[3])} %</strong><small>${esc(CORTO[d])}: los tres a ≤ 10 min</small></div>`).join("");
+    $("filas").innerHTML=["10","15"].map(u=>`<div class="h">Servicios a ≤ ${u} min (% de la población)</div>`+D.distritos.map((d,k)=>{const v=R[d]["ciudad_"+u];
+      return`<span>${CORTO[d]}</span><div class="stack" title="0, 1, 2 y 3 servicios">${[3,2,1,0].map(n=>`<div style="width:${v[n]}%;background:${p.n[n]}"></div>`).join("")}</div><span class="v">${Math.round(v[3])} %</span>`}).join("")).join("")
+      +`<div class="h" style="font-weight:400;color:var(--mute)">Azul: los 3 servicios; arena: 2 de 3 (casi siempre falta salud).</div>`;
+    $("tabla").innerHTML="";
+  }else{
+    const a=R["Miraflores"].capas[c],b=R["San Juan de Miraflores"].capas[c],va=a.curva[T*2],vb=b.curva[T*2];
+    $("titulo").textContent=`${NOMBRE[c]}: población a ≤ ${T} min de ${COSA[c]}`;
+    $("big").innerHTML=[[a,va,"Miraflores",p.mir],[b,vb,"San Juan de Miraflores",p.sjm]].map(([r,v,d,col])=>`<div style="border-color:${col}"><strong>${Math.round(v)} %</strong><small>${esc(d)}</small></div>`).join("");
+    $("filas").innerHTML=["5","10","15"].map(m=>`<div class="h">≤ ${m} min</div>`+D.distritos.map((d,k)=>{const v=R[d].capas[c].pob[m];
+      return`<span>${CORTO[d]}</span><div class="bar" style="width:${v}%;background:${k?p.sjm:p.mir}"></div><span class="v">${v.toFixed(0)} %</span>`}).join("")).join("");
+    $("tabla").innerHTML=`<thead><tr><th></th><th>Miraflores</th><th>SJM</th></tr></thead><tbody>
+      <tr><td>Tiempo mediano</td><td>${a.mediana.toFixed(1)} min</td><td>${b.mediana.toFixed(1)} min</td></tr>
+      <tr><td>Percentil 90</td><td>${a.p90.toFixed(1)} min</td><td>${b.p90.toFixed(1)} min</td></tr>
+      <tr><td>Personas a más de 15 min</td><td>${fmt(a.lejos15)}</td><td>${fmt(b.lejos15)}</td></tr>
+      <tr><td>Establecimientos en el distrito</td><td>${a.n_poi}</td><td>${b.n_poi}</td></tr>
+      <tr><td>Por 10 000 habitantes</td><td>${(a.n_poi/R["Miraflores"].poblacion*1e4).toFixed(2)}</td><td>${(b.n_poi/R["San Juan de Miraflores"].poblacion*1e4).toFixed(2)}</td></tr></tbody>`;
+  }
+  const sj=D.sitios.filter(s=>s.distrito!=="Miraflores"),base=R["San Juan de Miraflores"].capas.salud.pob["15"];
+  $("sitiosBox").innerHTML=(c==="salud"||c==="ciudad")?`<h2 style="font-size:18px;margin-bottom:6px">Dónde abrir 3 establecimientos en SJM</h2><ol class="sitios">${sj.map(s=>`<li><b>+${fmt(s.nueva)}</b> personas a ≤ 15 min (acumulado ${fmt(s.acumulada)})</li>`).join("")}</ol>
+    <p style="font-size:14px;margin:6px 0 0;color:var(--mute)">La cobertura de salud a 15 min pasaría de ${base} % a ${(base+sj[sj.length-1].pct).toFixed(1)} %.</p>`:"";
+  curva();
+}
+
+function info(e){
+  const x=e.latlng.lng,y=e.latlng.lat,s=D.celda_m,kx=Math.floor((x-gx)/s)*s+gx,ky=Math.floor((y-gy)/s)*s+gy,f=celdaIdx.get(kx+"_"+ky);
+  if(!f){$("info").innerHTML=`<h3>Fuera de las celdas con población</h3><p style="margin:0;color:var(--mute)">Sin habitantes según WorldPop o fuera de los distritos.</p>`;return}
+  const tt=D.capas.map((c,i)=>`<span>${NOMBRE[c]}</span><b style="text-align:right">${f[4+i]==null?"–":f[4+i].toFixed(1)+" min"}${f[8+i]?" ⚑":""}</b>`).join("");
+  $("info").innerHTML=`<h3>${esc(D.distritos[f[2]])} · ${fmt(f[3])} habitantes en la celda</h3><div class="t">${tt}</div><p style="margin:6px 0 0;color:var(--mute);font-size:13px">Mediana de la celda, a pie. ⚑ = celda desatendida.</p>`;
+}
+
+function escala(){const px=map.latLngToContainerPoint(ll(0,0)).x,px2=map.latLngToContainerPoint(ll(1000,0)).x;$("scaleBar").style.width=Math.abs(px2-px)+"px"}
+function encuadre(v){
+  let b=L.latLngBounds([]);
+  for(const d of v==="ambos"?D.distritos:[v])for(const r of D.limites[d])b.extend(L.latLngBounds(anillo(r)));
+  map.fitBounds(b,{padding:[18,18]});
+  document.querySelectorAll("#zoom button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===v));
+}
+function todo(){dibujarCalles();dibujarCeldas();dibujarZonas();dibujarPoi();dibujarSitios();ruler();panel()}
+
+function seg(id,key,fn){document.querySelectorAll(`#${id} button`).forEach(b=>b.addEventListener("click",()=>{
+  if(key){st[key]=b.dataset.v;document.querySelectorAll(`#${id} button`).forEach(x=>x.setAttribute("aria-pressed",x===b))}fn(b.dataset.v)}))}
+
+async function iniciar(){
+  try{
+    D=await (await fetch("datos.json")).json();
+    $("borde").textContent=String(D.borde_max_pp).replace(".",",");
+    map=L.map("map",{crs:L.CRS.Simple,minZoom:-6,maxZoom:1,zoomSnap:.25,zoomDelta:.5,preferCanvas:true,attributionControl:false,renderer:L.canvas({padding:.4})});
+    const lim=L.layerGroup();
+    lim.addTo(map);
+    D.celdas.forEach(f=>celdaIdx.set(f[0]+"_"+f[1],f));
+    gx=((D.celdas[0][0]%D.celda_m)+D.celda_m)%D.celda_m;gy=((D.celdas[0][1]%D.celda_m)+D.celda_m)%D.celda_m;
+    const dibLim=()=>{lim.clearLayers();
+      L.polygon(anillo(D.limite_grafo[0]),{color:pal().lim,weight:1,opacity:.45,dashArray:"3 5",fill:false,interactive:false}).addTo(lim);
+      for(const d of D.distritos)for(const r of D.limites[d])L.polygon(anillo(r),{color:pal().lim,weight:2,fill:false,interactive:false}).addTo(lim)};
+    dibLim();
+    encuadre("ambos");
+    map.on("zoomend",escala);map.on("mousemove",info);map.on("click",info);escala();
+    seg("capa","capa",todo);
+    seg("vista","vista",()=>{if(st.vista==="calles"){map.removeLayer(capaCeldas);capaCalles&&capaCalles.addTo(map)}else{capaCalles&&map.removeLayer(capaCalles);capaCeldas.addTo(map)}
+      dibujarZonas();dibujarPoi();dibujarSitios()});
+    seg("zoom",null,encuadre);
+    $("min").addEventListener("input",e=>{st.min=+e.target.value;$("minOut").textContent=st.min+" min";
+      cancelAnimationFrame(iniciar._raf);iniciar._raf=requestAnimationFrame(()=>{dibujarCalles();dibujarCeldas();dibujarZonas();dibujarPoi();dibujarSitios();ruler();panel()})});
+    $("chkZonas").addEventListener("change",()=>{dibujarZonas();ruler()});
+    $("chkPoi").addEventListener("change",dibujarPoi);
+    $("chkSitios").addEventListener("change",dibujarSitios);
+    todo();
+    C=await (await fetch("calles.json")).json();
+    C.lat=C.geom.map(g=>{const o=[];for(let i=0;i<g.length;i+=2)o.push(ll(g[i],g[i+1]));return o});
+    $("loading").hidden=true;
+    todo();
+    const redibujar=()=>{dibLim();todo()};
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change",redibujar);
+    new MutationObserver(redibujar).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+  }catch(err){$("loading").textContent="No se pudieron cargar los datos del mapa.";console.error(err)}
+}
+iniciar();
+}
+</script>

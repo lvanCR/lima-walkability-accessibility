@@ -1,0 +1,25 @@
+capa,minutos,distrito,pct_red,pct_euclidiana,sobreestimacion_pp
+salud,5,Miraflores,57.92,75.91,18.00
+salud,5,San Juan de Miraflores,26.25,40.12,13.88
+salud,10,Miraflores,98.13,100.00,1.87
+salud,10,San Juan de Miraflores,62.42,78.03,15.61
+salud,15,Miraflores,99.20,100.00,0.80
+salud,15,San Juan de Miraflores,85.74,92.83,7.09
+educacion,5,Miraflores,73.58,88.42,14.84
+educacion,5,San Juan de Miraflores,84.10,93.30,9.21
+educacion,10,Miraflores,96.05,99.80,3.75
+educacion,10,San Juan de Miraflores,97.51,99.97,2.46
+educacion,15,Miraflores,99.47,100.00,0.53
+educacion,15,San Juan de Miraflores,99.16,100.00,0.84
+mercados,5,Miraflores,51.04,73.20,22.17
+mercados,5,San Juan de Miraflores,48.13,71.25,23.12
+mercados,10,Miraflores,90.81,98.31,7.50
+mercados,10,San Juan de Miraflores,88.88,99.71,10.84
+mercados,15,Miraflores,99.37,100.00,0.63
+mercados,15,San Juan de Miraflores,98.90,100.00,1.10
+hospital,5,Miraflores,9.29,13.93,4.63
+hospital,5,San Juan de Miraflores,2.57,5.76,3.18
+hospital,10,Miraflores,25.40,34.56,9.15
+hospital,10,San Juan de Miraflores,11.71,21.16,9.46
+hospital,15,Miraflores,45.66,59.47,13.82
+hospital,15,San Juan de Miraflores,24.92,40.73,15.80

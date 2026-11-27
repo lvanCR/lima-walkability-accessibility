@@ -1,0 +1,49 @@
+capa,circuity,minutos,distrito,pct_poblacion_base,pct_poblacion_con_externos,sesgo_pp
+salud,1.000,5,Miraflores,57.918,57.918,0.000
+salud,1.000,5,San Juan de Miraflores,26.246,26.289,0.044
+salud,1.000,10,Miraflores,98.130,98.130,0.000
+salud,1.000,10,San Juan de Miraflores,62.417,64.307,1.891
+salud,1.000,15,Miraflores,99.204,99.204,0.000
+salud,1.000,15,San Juan de Miraflores,85.744,89.063,3.319
+salud,1.300,5,Miraflores,57.918,57.918,0.000
+salud,1.300,5,San Juan de Miraflores,26.246,26.289,0.044
+salud,1.300,10,Miraflores,98.130,98.130,0.000
+salud,1.300,10,San Juan de Miraflores,62.417,63.221,0.805
+salud,1.300,15,Miraflores,99.204,99.204,0.000
+salud,1.300,15,San Juan de Miraflores,85.744,88.226,2.481
+educacion,1.000,5,Miraflores,73.582,73.582,0.000
+educacion,1.000,5,San Juan de Miraflores,84.097,84.097,0.000
+educacion,1.000,10,Miraflores,96.045,96.045,0.000
+educacion,1.000,10,San Juan de Miraflores,97.511,97.666,0.155
+educacion,1.000,15,Miraflores,99.468,99.468,0.000
+educacion,1.000,15,San Juan de Miraflores,99.165,99.165,0.000
+educacion,1.300,5,Miraflores,73.582,73.582,0.000
+educacion,1.300,5,San Juan de Miraflores,84.097,84.097,0.000
+educacion,1.300,10,Miraflores,96.045,96.045,0.000
+educacion,1.300,10,San Juan de Miraflores,97.511,97.587,0.076
+educacion,1.300,15,Miraflores,99.468,99.468,0.000
+educacion,1.300,15,San Juan de Miraflores,99.165,99.165,0.000
+mercados,1.000,5,Miraflores,51.039,51.039,0.000
+mercados,1.000,5,San Juan de Miraflores,48.131,48.131,0.000
+mercados,1.000,10,Miraflores,90.811,91.272,0.461
+mercados,1.000,10,San Juan de Miraflores,88.876,89.374,0.498
+mercados,1.000,15,Miraflores,99.374,99.468,0.094
+mercados,1.000,15,San Juan de Miraflores,98.898,98.898,0.000
+mercados,1.300,5,Miraflores,51.039,51.039,0.000
+mercados,1.300,5,San Juan de Miraflores,48.131,48.131,0.000
+mercados,1.300,10,Miraflores,90.811,90.951,0.139
+mercados,1.300,10,San Juan de Miraflores,88.876,89.329,0.454
+mercados,1.300,15,Miraflores,99.374,99.468,0.094
+mercados,1.300,15,San Juan de Miraflores,98.898,98.898,0.000
+hospital,1.000,5,Miraflores,9.294,9.294,0.000
+hospital,1.000,5,San Juan de Miraflores,2.574,2.574,0.000
+hospital,1.000,10,Miraflores,25.403,25.403,0.000
+hospital,1.000,10,San Juan de Miraflores,11.707,12.718,1.011
+hospital,1.000,15,Miraflores,45.657,47.511,1.855
+hospital,1.000,15,San Juan de Miraflores,24.923,29.034,4.111
+hospital,1.300,5,Miraflores,9.294,9.294,0.000
+hospital,1.300,5,San Juan de Miraflores,2.574,2.574,0.000
+hospital,1.300,10,Miraflores,25.403,25.403,0.000
+hospital,1.300,10,San Juan de Miraflores,11.707,12.174,0.467
+hospital,1.300,15,Miraflores,45.657,46.371,0.714
+hospital,1.300,15,San Juan de Miraflores,24.923,27.757,2.833

@@ -1,0 +1,10 @@
+distrito,quintil,poblacion,celdas,salud_10min_pct,educacion_10min_pct,mercados_10min_pct,hospital_10min_pct
+Miraflores,Q1 (baja),15850.40,60,94.84,92.54,85.28,18.95
+Miraflores,Q2,38273.41,73,98.21,94.36,94.32,20.62
+Miraflores,Q3,26841.42,38,99.72,100.00,91.44,39.32
+Miraflores,Q4,3479.80,3,100.00,100.00,72.55,0.00
+San Juan de Miraflores,Q1 (baja),10722.05,47,40.94,91.27,75.83,3.37
+San Juan de Miraflores,Q2,18042.24,34,47.22,93.46,81.68,1.89
+San Juan de Miraflores,Q3,57128.13,69,46.19,96.78,88.35,11.75
+San Juan de Miraflores,Q4,115990.69,104,62.54,95.69,89.93,12.45
+San Juan de Miraflores,Q5 (alta),165359.36,107,70.99,99.89,89.95,12.78

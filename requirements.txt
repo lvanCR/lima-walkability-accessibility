@@ -13,6 +13,7 @@ shapely==2.1.2
 pyogrio==0.13.0
 pyproj==3.8.0
 rtree==1.4.1
+rasterio==1.5.2      # lectura de la grilla de población WorldPop (Hito 2)
 
 # Cálculo y gráficos
 numpy==2.4.4

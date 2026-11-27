@@ -1,0 +1,81 @@
+escenario,capa,minutos,distrito,pct_poblacion,dif_pp_vs_base
+velocidad 4.0 km/h,salud,10,Miraflores,89.64,-8.49
+velocidad 4.0 km/h,salud,10,San Juan de Miraflores,51.97,-10.44
+velocidad 4.0 km/h,salud,15,Miraflores,98.98,-0.22
+velocidad 4.0 km/h,salud,15,San Juan de Miraflores,75.84,-9.91
+velocidad 4.0 km/h,educacion,10,Miraflores,93.37,-2.67
+velocidad 4.0 km/h,educacion,10,San Juan de Miraflores,94.82,-2.69
+velocidad 4.0 km/h,educacion,15,Miraflores,98.50,-0.97
+velocidad 4.0 km/h,educacion,15,San Juan de Miraflores,98.75,-0.41
+velocidad 4.0 km/h,mercados,10,Miraflores,83.88,-6.94
+velocidad 4.0 km/h,mercados,10,San Juan de Miraflores,79.70,-9.17
+velocidad 4.0 km/h,mercados,15,Miraflores,96.16,-3.21
+velocidad 4.0 km/h,mercados,15,San Juan de Miraflores,95.89,-3.01
+velocidad 4.0 km/h,hospital,10,Miraflores,20.01,-5.40
+velocidad 4.0 km/h,hospital,10,San Juan de Miraflores,7.77,-3.93
+velocidad 4.0 km/h,hospital,15,Miraflores,35.51,-10.15
+velocidad 4.0 km/h,hospital,15,San Juan de Miraflores,18.53,-6.39
+velocidad 4.8 km/h,salud,10,Miraflores,98.13,0.00
+velocidad 4.8 km/h,salud,10,San Juan de Miraflores,62.42,0.00
+velocidad 4.8 km/h,salud,15,Miraflores,99.20,0.00
+velocidad 4.8 km/h,salud,15,San Juan de Miraflores,85.74,0.00
+velocidad 4.8 km/h,educacion,10,Miraflores,96.05,0.00
+velocidad 4.8 km/h,educacion,10,San Juan de Miraflores,97.51,0.00
+velocidad 4.8 km/h,educacion,15,Miraflores,99.47,0.00
+velocidad 4.8 km/h,educacion,15,San Juan de Miraflores,99.16,0.00
+velocidad 4.8 km/h,mercados,10,Miraflores,90.81,0.00
+velocidad 4.8 km/h,mercados,10,San Juan de Miraflores,88.88,0.00
+velocidad 4.8 km/h,mercados,15,Miraflores,99.37,0.00
+velocidad 4.8 km/h,mercados,15,San Juan de Miraflores,98.90,0.00
+velocidad 4.8 km/h,hospital,10,Miraflores,25.40,0.00
+velocidad 4.8 km/h,hospital,10,San Juan de Miraflores,11.71,0.00
+velocidad 4.8 km/h,hospital,15,Miraflores,45.66,0.00
+velocidad 4.8 km/h,hospital,15,San Juan de Miraflores,24.92,0.00
+velocidad 5.5 km/h,salud,10,Miraflores,98.92,0.79
+velocidad 5.5 km/h,salud,10,San Juan de Miraflores,71.22,8.80
+velocidad 5.5 km/h,salud,15,Miraflores,99.82,0.61
+velocidad 5.5 km/h,salud,15,San Juan de Miraflores,89.12,3.37
+velocidad 5.5 km/h,educacion,10,Miraflores,98.43,2.39
+velocidad 5.5 km/h,educacion,10,San Juan de Miraflores,98.24,0.73
+velocidad 5.5 km/h,educacion,15,Miraflores,100.00,0.53
+velocidad 5.5 km/h,educacion,15,San Juan de Miraflores,99.96,0.80
+velocidad 5.5 km/h,mercados,10,Miraflores,93.85,3.04
+velocidad 5.5 km/h,mercados,10,San Juan de Miraflores,94.13,5.26
+velocidad 5.5 km/h,mercados,15,Miraflores,100.00,0.63
+velocidad 5.5 km/h,mercados,15,San Juan de Miraflores,99.58,0.68
+velocidad 5.5 km/h,hospital,10,Miraflores,30.53,5.13
+velocidad 5.5 km/h,hospital,10,San Juan de Miraflores,15.79,4.09
+velocidad 5.5 km/h,hospital,15,Miraflores,54.94,9.28
+velocidad 5.5 km/h,hospital,15,San Juan de Miraflores,32.27,7.35
+escaleras x2,salud,10,Miraflores,97.82,-0.31
+escaleras x2,salud,10,San Juan de Miraflores,61.61,-0.81
+escaleras x2,salud,15,Miraflores,98.98,-0.22
+escaleras x2,salud,15,San Juan de Miraflores,85.19,-0.55
+escaleras x2,educacion,10,Miraflores,96.05,0.00
+escaleras x2,educacion,10,San Juan de Miraflores,97.12,-0.39
+escaleras x2,educacion,15,Miraflores,98.50,-0.97
+escaleras x2,educacion,15,San Juan de Miraflores,99.08,-0.09
+escaleras x2,mercados,10,Miraflores,90.49,-0.32
+escaleras x2,mercados,10,San Juan de Miraflores,87.90,-0.98
+escaleras x2,mercados,15,Miraflores,98.40,-0.97
+escaleras x2,mercados,15,San Juan de Miraflores,98.45,-0.45
+escaleras x2,hospital,10,Miraflores,25.40,0.00
+escaleras x2,hospital,10,San Juan de Miraflores,11.40,-0.31
+escaleras x2,hospital,15,Miraflores,45.66,0.00
+escaleras x2,hospital,15,San Juan de Miraflores,23.98,-0.94
+snap ≤ 50 m,salud,10,Miraflores,97.78,-0.35
+snap ≤ 50 m,salud,10,San Juan de Miraflores,62.42,0.00
+snap ≤ 50 m,salud,15,Miraflores,99.20,0.00
+snap ≤ 50 m,salud,15,San Juan de Miraflores,85.74,0.00
+snap ≤ 50 m,educacion,10,Miraflores,95.37,-0.68
+snap ≤ 50 m,educacion,10,San Juan de Miraflores,97.43,-0.08
+snap ≤ 50 m,educacion,15,Miraflores,99.47,0.00
+snap ≤ 50 m,educacion,15,San Juan de Miraflores,99.16,0.00
+snap ≤ 50 m,mercados,10,Miraflores,90.81,0.00
+snap ≤ 50 m,mercados,10,San Juan de Miraflores,84.40,-4.48
+snap ≤ 50 m,mercados,15,Miraflores,99.37,0.00
+snap ≤ 50 m,mercados,15,San Juan de Miraflores,98.60,-0.30
+snap ≤ 50 m,hospital,10,Miraflores,13.70,-11.70
+snap ≤ 50 m,hospital,10,San Juan de Miraflores,10.09,-1.62
+snap ≤ 50 m,hospital,15,Miraflores,21.80,-23.85
+snap ≤ 50 m,hospital,15,San Juan de Miraflores,24.49,-0.43

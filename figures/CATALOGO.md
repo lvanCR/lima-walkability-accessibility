@@ -75,3 +75,57 @@ Correspondencia con la lista mínima del plan (`docs/hito1/09_mapas_y_visualizac
 ### `plots/hito1_11_pipeline.png`
 **Pregunta:** ¿Cómo se llega de los datos de OpenStreetMap a los resultados?
 **Pie:** Pipeline metodológico del Hito 1 en ocho etapas: datos de OSM, respaldo reproducible, limpieza y proyección, integración de POI, construcción de la red, análisis exploratorio, métricas y, pendiente para el Hito 2, isócronas y cobertura. Cada etapa indica el notebook que la ejecuta. Descripción en `docs/hito1/10_pipeline_metodologico.md`.
+
+---
+
+# Catálogo de figuras – Hito 2
+
+Generadas por `04_isocronas_y_cobertura` (mapas `hito2_01`–`05`) y `05_comparacion_y_validacion` (gráficos `hito2_06`–`10` y mapa `hito2_11`), a 200 dpi. Los mapas llevan escala, norte, leyenda y fuente (© OpenStreetMap contributors; población: WorldPop 2020, CC BY 4.0); el CRS es EPSG:32718. Velocidad de caminata: 4.8 km/h (5, 10 y 15 min = 400, 800 y 1 200 m). En los mapas de dos paneles ambos distritos tienen la misma escala.
+
+## Mapas
+
+### `maps/hito2_01_isocronas_salud.png`
+**Pregunta:** ¿Cuánto se camina hasta el establecimiento de salud más cercano?
+**Pie:** Isócronas peatonales a salud: cada calle se colorea por el tiempo de caminata al establecimiento más cercano (0–5, 5–10, 10–15 y más de 15 min). En Miraflores el 98 % de la población está a ≤ 10 min; en San Juan de Miraflores, el 62 %. Las zonas a más de 15 min (rojo) son el extremo sur y las laderas del norte y el este de San Juan de Miraflores.
+
+### `maps/hito2_02_isocronas_educacion.png`
+**Pregunta:** ¿Cuánto se camina hasta el centro educativo más cercano?
+**Pie:** Isócronas peatonales a educación. Ambos distritos tienen cobertura casi total a 10 min (96 % y 98 % de la población). San Juan de Miraflores, con 284 centros educativos, tiene incluso más población a ≤ 5 min (84 % frente a 74 %).
+
+### `maps/hito2_03_isocronas_mercados.png`
+**Pregunta:** ¿Cuánto se camina hasta el mercado más cercano?
+**Pie:** Isócronas peatonales a mercados. La cobertura a 10 min es parecida (91 % y 89 %) a pesar de que San Juan de Miraflores tiene 2.6 veces menos mercados por habitante: en un tejido más denso cada mercado sirve a más personas a la misma distancia.
+
+### `maps/hito2_04_ciudad_15_min.png`
+**Pregunta:** ¿Dónde se tiene salud, educación y mercado a 15 minutos a pie?
+**Pie:** Número de servicios básicos (salud, educación, mercados) alcanzables a ≤ 15 min desde cada calle. Los tres están al alcance del 99 % de la población de Miraflores y del 86 % de la de San Juan de Miraflores. En este último, las zonas con 2 de 3 (naranja) carecen casi siempre de salud.
+
+### `maps/hito2_05_desatendidas_salud.png`
+**Pregunta:** ¿Dónde están las zonas desatendidas en salud?
+**Pie:** Tiempo mediano, ponderado por población, al establecimiento de salud más cercano, en celdas de 250 m. Contorno negro: zonas desatendidas (más del 50 % de la población de la celda a más de 15 min). En San Juan de Miraflores, 52 352 personas están a más de 15 min; la zona del extremo sur (2.75 km², ≈ 40 000 hab., 24 min de mediana) concentra el 73 %. En Miraflores son 673 personas en dos celdas de borde.
+
+### `maps/hito2_11_sitios_propuestos_salud.png`
+**Pregunta:** ¿Dónde convendría ubicar nuevos establecimientos de salud?
+**Pie:** Tres sitios propuestos en San Juan de Miraflores por el modelo de máxima cobertura (voraz), que maximiza la población nueva a ≤ 15 min. El primero, en el extremo sur, cubre a 31 587 personas; con los tres, la cobertura de salud a 15 min pasa del 85.7 % al 97.7 %. Fondo: tiempo mediano por celda al establecimiento existente más cercano; puntos verdes: nodos a ≤ 15 min de cada sitio. Es un ejercicio de priorización, no un estudio de factibilidad.
+
+## Gráficos
+
+### `plots/hito2_06_curvas_acceso.png`
+**Pregunta:** ¿Qué fracción de la población llega al servicio en *t* minutos?
+**Pie:** Curvas de acceso: porcentaje acumulado de la población según el tiempo a pie al establecimiento más cercano. En salud la curva de San Juan de Miraflores está claramente a la derecha (mediana de 8.0 frente a 4.5 min); en educación y mercados las curvas casi coinciden. Hospitales: ninguno de los dos distritos llega al 50 % a 15 min.
+
+### `plots/hito2_07_cobertura_poblacion.png`
+**Pregunta:** ¿Qué porcentaje de la población cubre cada isócrona?
+**Pie:** Cobertura de población a 5, 10 y 15 min por tipo de equipamiento y distrito. La diferencia entre distritos se concentra en salud (98 % frente a 62 % a 10 min) y hospitales.
+
+### `plots/hito2_08_cobertura_por_densidad.png`
+**Pregunta:** ¿La brecha se explica por la densidad de población?
+**Pie:** Cobertura a 10 min según el quintil de densidad de la celda de 250 m (cortes comunes a ambos distritos). A igual densidad (Q1–Q3), San Juan de Miraflores tiene unos 50 pp menos de cobertura de salud: la brecha no se debe a la densidad. Dentro de San Juan de Miraflores las celdas densas están mejor servidas. Miraflores no tiene celdas en Q5 y solo 3 en Q4 (valores de Q4 poco representativos).
+
+### `plots/hito2_09_red_vs_euclidiana.png`
+**Pregunta:** ¿Cuánto se equivoca un análisis con círculos en lugar de la red?
+**Pie:** Cobertura de población calculada por la red peatonal (barra llena) frente a buffers circulares de 400, 800 y 1 200 m (rayado). Los círculos sobreestiman la cobertura hasta en 23 pp (mercados a 5 min) y en 15.6 pp para salud a 10 min en San Juan de Miraflores. La razón entre distancia por la red y en línea recta (≈ 1.3) coincide con la circuity medida en el Hito 1.
+
+### `plots/hito2_10_sensibilidad.png`
+**Pregunta:** ¿Qué tan robustos son los resultados a los parámetros?
+**Pie:** Cobertura de población a 10 min con distintas velocidades de caminata (4.0, 4.8 y 5.5 km/h), con escaleras penalizadas (tiempo ×2) y con un umbral de snap de 50 m. La velocidad es el parámetro más influyente (salud en San Juan de Miraflores: 52–71 %), pero la brecha entre distritos se mantiene en todos los escenarios.

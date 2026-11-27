@@ -1,0 +1,9 @@
+{
+  "descripcion": "WorldPop 2020, Perú, población por píxel (constrained, 100 m, BSGM)",
+  "url": "https://data.worldpop.org/GIS/Population/Global_2000_2020_Constrained/2020/BSGM/PER/per_ppp_2020_constrained.tif",
+  "archivo": "per_ppp_2020_constrained.tif",
+  "licencia": "CC BY 4.0 (WorldPop, University of Southampton)",
+  "fecha_descarga_utc": "2026-11-27T20:28+00:00",
+  "bytes": 23033096,
+  "sha256": "2af975cdf35508cc085ac3b62ae0796e2b723e36d92d3caa71bbdda30f1971d8"
+}

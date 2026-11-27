@@ -1,0 +1,25 @@
+capa,distrito,celdas,km2,poblacion,poblacion_a_mas_de_15_min,t_mediano_min,x,y,zona
+educacion,San Juan de Miraflores,2,0.12,2344.67,1571.17,15.30,286125,8651500,1
+educacion,San Juan de Miraflores,1,0.06,490.09,490.09,15.59,285875,8652125,2
+educacion,Miraflores,1,0.06,64.40,64.40,15.23,279375,8657125,3
+educacion,San Juan de Miraflores,1,0.06,50.61,50.61,17.69,287625,8659875,4
+hospital,San Juan de Miraflores,281,17.56,274720.84,268505.26,28.53,285922,8654916,1
+hospital,Miraflores,78,4.88,32955.79,32058.42,22.65,278145,8659208,2
+hospital,Miraflores,20,1.25,11953.78,11788.13,20.71,281525,8659025,3
+hospital,San Juan de Miraflores,3,0.19,400.95,400.95,73.89,287708,8659708,4
+hospital,San Juan de Miraflores,1,0.06,60.29,60.29,76.52,288625,8659125,5
+mercados,San Juan de Miraflores,2,0.12,2344.67,1571.17,15.45,286125,8651500,1
+mercados,San Juan de Miraflores,2,0.12,1335.48,994.02,18.39,285750,8652000,2
+mercados,San Juan de Miraflores,1,0.06,249.63,125.43,15.42,287125,8659375,3
+mercados,Miraflores,1,0.06,64.40,64.40,15.22,279375,8657125,4
+mercados,San Juan de Miraflores,1,0.06,50.61,50.61,15.72,287625,8659875,5
+salud,San Juan de Miraflores,44,2.75,39981.58,38178.54,23.97,285108,8652000,1
+salud,San Juan de Miraflores,8,0.50,4895.86,4224.07,16.70,285812,8658094,2
+salud,San Juan de Miraflores,4,0.25,3516.73,2225.01,15.60,286500,8656000,3
+salud,San Juan de Miraflores,3,0.19,783.82,783.82,16.89,286875,8659209,4
+salud,San Juan de Miraflores,1,0.06,1284.84,698.35,16.02,287375,8652625,5
+salud,San Juan de Miraflores,3,0.19,400.95,400.95,21.02,287708,8659708,6
+salud,Miraflores,1,0.06,64.40,64.40,15.29,279375,8657125,7
+salud,San Juan de Miraflores,1,0.06,60.29,60.29,19.85,288625,8659125,8
+salud,San Juan de Miraflores,1,0.06,57.32,57.32,15.41,287625,8659125,9
+salud,Miraflores,1,0.06,48.48,48.48,15.88,276625,8659875,10
